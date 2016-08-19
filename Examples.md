@@ -40,8 +40,6 @@ LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br
 
     void OnGUI()
     {
-        GUI.Label(new Rect(100, Screen.height / 2 - 100, 600, 400), strLog);
-
         if (GUI.Button(new Rect(50, 50, 120, 45), "DoFile"))
         {
             lua.DoFile("ScriptsFromFile.lua");                        
@@ -61,7 +59,8 @@ LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br
         lua = null;
     }
 ``` 
-不用于cstolua. tolua#修正了DoFile函数, 跟lua函数保持一致行为(cstolua c# DoFile之后, lua中require还会加载一次)，并加入了Require函数，无论cs和lua谁先require一个lua文件, 都能保证唯一行<br>
+不同于cstolua. tolua#修正了DoFile函数, 跟lua保持一致行为(cstolua c# DoFile之后, lua中require还会加载一次)，
+tolua#加入了新的Require函数，无论c#和lua谁先require一个lua文件, 都能保证加载唯一性<br>
 * AddSearchPath 增加搜索目录, 这样DoFile跟Require函数可以只用文件名, 无需写全路径<br>
 * DoFile 加载一个lua文件, 注意dofile需要扩展名, 可反复执行, 后面的变量会覆盖之前的DoFile加载的变量<br>
 * Require 同lua require(modname)操作, 加载指定模块并且把结果写入到 package.loaded 中, 如果该key modname存在, <br>
