@@ -1,0 +1,25 @@
+## 例子1
+展示了最小的tolua#环境，以及执行一段lua代码操作代码如下：
+``` csharp
+        LuaState lua = new LuaState();
+        lua.Start();
+        string hello =
+            @"                
+                print('hello tolua#')                                  
+            ";
+        
+        lua.DoString(hello, "HelloWorld.cs");
+        lua.CheckTop();
+        lua.Dispose();
+        lua = null;
+``` 
+LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br>
+一般对于客户端，推荐只创建一个LuaState对象。如果要使用多State需要在Unity中设置全局宏 MULTI_STATE<br>
+* lua.Start() 需要在tolua代码加载到内存后调用。如果使用ab包加载lua文件，Start()之前ab必须准备好<br>
+* lua.DoString(hello, "HelloWorld.cs") 执行一段lua代码，除了例子比较少用这种方式加载代码，<br>
+无法避免代码重复加载，需调用程序本身保证。 第二个参数在lua代码出错情况下，用于提示出错文件名称<br>
+* lua.CheckTop() 检查是否堆栈是否平衡，一般放于update中，cs中任何使用lua堆栈操作，都需要调用者自己平衡堆栈<br>
+（参考LuaFunction以及LuaTable代码）, 当CheckTop时其实早已经离开了堆栈操作范围，如果出错需要调用者自行review代码。<br>
+* lua.Dispose() 释放LuaState 以及其资源。<br>
+
+> **注意:**此例子无法发布到手机
