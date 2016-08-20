@@ -69,3 +69,76 @@ tolua#加入了新的Require函数，无论c#和lua谁先require一个lua文件,
 等等需要延迟处理的回收, 都在这里自动执行
 
 > **注意:** 虽然有文件加载,但此例子无法发布到手机, 如果ToLua不在/Assets目录下, 需要修改代码中的目录位置
+
+##例子3
+展示了如何调用lua的函数, 主要代码如下:
+``` csharp
+    private string script =
+        @"  function luaFunc(num)                        
+                return num + 1
+            end
+
+            test = {}
+            test.luaFunc = luaFunc
+        ";
+
+    LuaFunction func = null;
+    LuaState lua = null;
+	
+    void Start () 
+    {
+        lua = new LuaState();
+        lua.Start();
+        lua.DoString(script);
+
+        //Get the function object
+        func = lua.GetFunction("test.luaFunc");
+
+        if (func != null)
+        {
+            //有gc alloc
+            object[] r = func.Call(123456);
+            Debugger.Log("generic call return: {0}", r[0]);
+
+            // no gc alloc
+            int num = CallFunc();
+            Debugger.Log("expansion call return: {0}", num);
+        }
+                
+        lua.CheckTop();
+	}
+
+    void OnDestroy()
+    {
+        if (func != null)
+        {
+            func.Dispose();
+            func = null;
+        }
+
+        lua.Dispose();
+        lua = null;
+    }
+
+    int CallFunc()
+    {        
+        func.BeginPCall();                
+        func.Push(123456);
+        func.PCall();        
+        int num = (int)func.CheckNumber();                    
+        func.EndPCall();
+        return num;                
+    }
+``` 
+tolua# 简化了lua函数的操作,同过LuaFunction封装(并缓存)一个lua函数各种操作步骤
+* LuaState.GetLuaFunction 获取并缓存一个一个lua函数, 此函数支持串式操作, 如"test.luaFunc"代表test表中的luaFunc函数。
+* LuaFunction.Call 一个通用的简易函数调用操作, 使用了可变参数列表, 返回值也用了object数组, 因此存在gc
+* LuaFunction.BeginPCall() 开始函数调用
+* LuaFunction.Push() 压入函数调用需要的参数，众多的重载函数来解决参数转换gc问题
+* LuaFunction.PCall() 调用lua函数
+* LuaFunction.CheckNumber() 提取返回值, 并检查返回值为lua number类型
+* LuaFunction.EndPCall() 结束lua函数调用, 清楚函数调用造成的堆栈变化
+
+> **注意:** 此例子无法发布到手机, 无论Call还是PCall只相当于lua中的函数'.'调用。<br>
+请注意':'这种语法糖 self:call(...) == self.call(self, ...） <br>
+c# 中需要按后面方式调用, 即必须主动传入第一个参数self
