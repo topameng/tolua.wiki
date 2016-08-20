@@ -64,7 +64,7 @@ tolua#加入了新的Require函数，无论c#和lua谁先require一个lua文件,
 * LuaState.AddSearchPath 增加搜索目录, 这样DoFile跟Require函数可以只用文件名, <br>
 无需写全路径<br>
 * LuaState.DoFile 加载一个lua文件, 注意dofile需要扩展名, 可反复执行, 后面的变量会覆盖之前的DoFile加载的变量<br>
-* LuaState.Require 同lua require(modname)操作, 加载指定模块并且把结果写入到package.loaded中, <br>如果该key modname存在, 则直接返回package.loaded[modname]<br>
+* LuaState.Require 同lua require(modname)操作, 加载指定模块并且把结果写入到package.loaded中, <br>如果modname存在, 则直接返回package.loaded[modname]<br>
 * LuaState.Collect 垃圾回收, 对于被自动gc的LuaFunction, LuaTable, 以及委托减掉的LuaFunction, 延迟删除的Object之类。<br>
 等等需要延迟处理的回收, 都在这里自动执行
 
