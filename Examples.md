@@ -142,4 +142,5 @@ tolua# 简化了lua函数的操作,通过LuaFunction封装(并缓存)一个lua�
 
 > **注意:** 此例子无法发布到手机, 无论Call还是PCall只相当于lua中的函数'.'调用。<br>
 请注意':'这种语法糖 self:call(...) == self.call(self, ...） <br>
-c# 中需要按后面方式调用, 即必须主动传入第一个参数self
+c# 中需要按后面方式调用, 即必须主动传入第一个参数self<br>
+如果GetLuaFuntion不使用，直接Dispose会有出错警告，可以无视。权衡利弊，相对这种用法，防止出错更重要一些
