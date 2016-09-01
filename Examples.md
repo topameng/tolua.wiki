@@ -58,14 +58,12 @@ LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br
     }
 ``` 
 tolua#修正了DoFile函数, 跟lua保持一致行为,能多次执行一个文件。tolua#加入了新的Require函数,无论c#和lua谁先require一个lua文件, 都能保证加载唯一性<br>
-* LuaState.AddSearchPath 增加搜索目录, 这样DoFile跟Require函数可以只用文件名, <br>
-无需写全路径<br>
+* LuaState.AddSearchPath 增加搜索目录, 这样DoFile跟Require函数可以只用文件名,无需写全路径<br>
 * LuaState.DoFile 加载一个lua文件, 注意dofile需要扩展名, 可反复执行, 后面的变量会覆盖之前的DoFile加载的变量<br>
-* LuaState.Require 同lua require(modname)操作, 加载指定模块并且把结果写入到package.loaded中, <br>如果modname存在, 则直接返回package.loaded[modname]<br>
-* LuaState.Collect 垃圾回收, 对于被自动gc的LuaFunction, LuaTable, 以及委托减掉的LuaFunction, 延迟删除的Object之类。<br>
-等等需要延迟处理的回收, 都在这里自动执行
+* LuaState.Require 同lua require(modname)操作, 加载指定模块并且把结果写入到package.loaded中,如果modname存在, 则直接返回package.loaded[modname]<br>
+* LuaState.Collect 垃圾回收, 对于被自动gc的LuaFunction, LuaTable, 以及委托减掉的LuaFunction, 延迟删除的Object之类。等等需要延迟处理的回收, 都在这里自动执行<br>
 
-> **注意:** 虽然有文件加载,但此例子无法发布到手机, 如果ToLua不在/Assets目录下, 需要修改代码中的目录位置
+> **注意:** 虽然有文件加载,但此例子无法发布到手机, 如果ToLua不在/Assets目录下, 需要修改代码中的目录位置<br>
 
 ##例子3
 展示了如何调用lua的函数, 主要代码如下:
