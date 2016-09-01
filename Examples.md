@@ -57,8 +57,7 @@ LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br
         lua = null;
     }
 ``` 
-不同于cstolua. tolua#修正了DoFile函数, 跟lua保持一致行为(cstolua c# DoFile之后, lua中require还会加载一次)，
-tolua#加入了新的Require函数，无论c#和lua谁先require一个lua文件, 都能保证加载唯一性<br>
+tolua#修正了DoFile函数, 跟lua保持一致行为,能多次执行一个文件。tolua#加入了新的Require函数,无论c#和lua谁先require一个lua文件, 都能保证加载唯一性<br>
 * LuaState.AddSearchPath 增加搜索目录, 这样DoFile跟Require函数可以只用文件名, <br>
 无需写全路径<br>
 * LuaState.DoFile 加载一个lua文件, 注意dofile需要扩展名, 可反复执行, 后面的变量会覆盖之前的DoFile加载的变量<br>
