@@ -17,7 +17,7 @@ LuaState封装了对lua 主要数据结构 lua_State 指针的各种操作。<br
 一般对于客户端，推荐只创建一个LuaState对象。如果要使用多State需要在Unity中设置全局宏 MULTI_STATE<br>
 * LuaState.Start 需要在tolua代码加载到内存后调用。如果使用assetbunblde加载lua文件，Start()之前assetbundle必须准备好<br>
 * LuaState.DoString 执行一段lua代码，除了例子比较少用这种方式加载代码，无法避免代码重复加载覆盖等,<br>
-需调用者自己保证。 第二个参数在lua代码出错情况下，用于提示出错文件名称<br>
+需调用者自己保证。 第二个参数用于调试信息,或者error消息(用于提示出错代码所在文件名称)<br>
 * LuaState.CheckTop 检查是否堆栈是否平衡，一般放于update中，c#中任何使用lua堆栈操作，都需要调用者自己平衡堆栈<br>
 （参考LuaFunction以及LuaTable代码）, 当CheckTop时其实早已经离开了堆栈操作范围，如果出现警告需自行review代码。<br>
 * LuaState.Dispose 释放LuaState 以及其资源。<br>
