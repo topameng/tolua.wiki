@@ -65,7 +65,7 @@ tolua#修正了DoFile函数, 跟lua保持一致行为,能多次执行一个文�
 
 > **注意:** 虽然有文件加载,但此例子无法发布到手机, 如果ToLua不在/Assets目录下, 需要修改代码中的目录位置<br>
 
-##例子3
+## 例子3
 展示了如何调用lua的函数, 主要代码如下:
 ``` csharp
     private string script =
