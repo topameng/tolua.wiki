@@ -132,7 +132,7 @@ tolua# 简化了lua函数的操作,通过LuaFunction封装(并缓存)一个lua�
 * LuaFunction.Push() 压入函数调用需要的参数，通过众多的重载函数来解决参数转换gc问题
 * LuaFunction.PCall() 调用lua函数
 * LuaFunction.CheckNumber() 提取返回值, 并检查返回值为lua number类型
-* LuaFunction.EndPCall() 结束lua函数调用, 清楚函数调用造成的堆栈变化
+* LuaFunction.EndPCall() 结束lua函数调用, 清除函数调用造成的堆栈变化
 * LuaFunction.Dispose() 释放LuaFunction, 递减引用计数，如果引用计数为0, 则从_R表删除该函数
 
 > **注意:** 此例子无法发布到手机, 无论Call还是PCall只相当于lua中的函数'.'调用。<br>
